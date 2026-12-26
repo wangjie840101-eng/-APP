@@ -65,7 +65,7 @@ jobs:
           echo "===== Android Manifest ====="
           find source -name AndroidManifest.xml -exec cat {} \;
           echo "===== MainActivity ====="
-          find source -name MainActivity.java -exec grep -nE 'class MainActivity|onCreate|setContentView' {} \;
+                    find source -name MainActivity.java -exec cat {} \;
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
