@@ -54,7 +54,12 @@ jobs:
           fi
 
           echo "PROJECT_DIR=$(dirname "$SETTINGS")" >> "$GITHUB_ENV"
-
+      - name: Check Android startup configuration
+        run: |
+          echo "===== Android Manifest ====="
+          find source -name AndroidManifest.xml -exec cat {} \;
+          echo "===== MainActivity ====="
+          find source -name MainActivity.java -exec grep -nE 'class MainActivity|onCreate|setContentView' {} \;
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
