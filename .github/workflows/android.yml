@@ -58,6 +58,14 @@ jobs:
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
+                    JAVA_FILE="app/src/main/java/com/wangjie/wage/MainActivity.java"
+          if [ -f "$JAVA_FILE" ]; then
+            sed -i 's/money(total())/formatMoney(total())/g' "$JAVA_FILE"
+            sed -i 's/money(paid())/formatMoney(paid())/g' "$JAVA_FILE"
+            sed -i 's/money(total()-paid())/formatMoney(total()-paid())/g' "$JAVA_FILE"
+            sed -i 's/money(db.period(/formatMoney(db.period(/g' "$JAVA_FILE"
+          fi
+            sed -i '118s/String money(double x)/String formatMoney(double x)/' "$JAVA_FILE"
 
           if [ -f gradlew ]; then
             chmod +x gradlew
