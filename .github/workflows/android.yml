@@ -59,6 +59,7 @@ jobs:
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
+          find app/src/main/java -type f \( -name "MainActivity-old.java" -o -name "MainActivity_old.java" \) -delete
           echo "===== Building updated Android project ====="
           if [ -f gradlew ]; then
             chmod +x gradlew
