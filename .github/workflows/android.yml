@@ -1,4 +1,3 @@
-
 name: Build Android APK
 
 on:
@@ -33,51 +32,39 @@ jobs:
         run: |
           mkdir -p source
           ZIP=$(find . -maxdepth 1 -name "*.zip" -print -quit)
-
           if [ -z "$ZIP" ]; then
             echo "ERROR: ZIP project not found"
             exit 1
           fi
-
           unzip -q "$ZIP" -d source
 
       - name: Locate Android project
         run: |
-          SETTINGS=$(find source -type f \( \
-            -name settings.gradle \
-            -o -name settings.gradle.kts \
-          \) -print -quit)
-
+          SETTINGS=$(find source -type f \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit)
           if [ -z "$SETTINGS" ]; then
             echo "ERROR: settings.gradle not found"
             exit 1
           fi
-
           echo "PROJECT_DIR=$(dirname "$SETTINGS")" >> "$GITHUB_ENV"
+
       - name: Check Android startup configuration
         run: |
           echo "===== Android Manifest ====="
           find source -name AndroidManifest.xml -exec cat {} \;
           echo "===== MainActivity ====="
           find source -name MainActivity.java -exec cat {} \;
-          - name: Check Android startup configuration
-        run: |
-          echo "===== Android Manifest ====="
-          find source -name AndroidManifest.xml -exec cat {} \;
-          echo "===== MainActivity ====="
-                    find source -name MainActivity.java -exec cat {} \;
+
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
-                    JAVA_FILE="app/src/main/java/com/wangjie/wage/MainActivity.java"
+          JAVA_FILE="app/src/main/java/com/wangjie/wage/MainActivity.java"
           if [ -f "$JAVA_FILE" ]; then
             sed -i 's/money(total())/formatMoney(total())/g' "$JAVA_FILE"
             sed -i 's/money(paid())/formatMoney(paid())/g' "$JAVA_FILE"
             sed -i 's/money(total()-paid())/formatMoney(total()-paid())/g' "$JAVA_FILE"
             sed -i 's/money(db.period(/formatMoney(db.period(/g' "$JAVA_FILE"
-          fi
             sed -i '118s/String money(double x)/String formatMoney(double x)/' "$JAVA_FILE"
-
+          fi
           if [ -f gradlew ]; then
             chmod +x gradlew
             ./gradlew assembleDebug
