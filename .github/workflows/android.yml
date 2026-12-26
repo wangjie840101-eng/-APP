@@ -64,6 +64,7 @@ jobs:
             sed -i 's/money(total()-paid())/formatMoney(total()-paid())/g' "$JAVA_FILE"
             sed -i 's/money(db.period(/formatMoney(db.period(/g' "$JAVA_FILE"
             sed -i '118s/String money(double x)/String formatMoney(double x)/' "$JAVA_FILE"
+            sed -i 's/SUM("+col+")/SUM("+(col.equals("amount_paid")?"amount":col)+")/' "$JAVA_FILE"
           fi
           if [ -f gradlew ]; then
             chmod +x gradlew
