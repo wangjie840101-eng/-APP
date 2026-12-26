@@ -59,8 +59,8 @@ jobs:
           echo "===== Android Manifest ====="
           find source -name AndroidManifest.xml -exec cat {} \;
           echo "===== MainActivity ====="
-          find source -name MainActivity.java -exec grep -nE 'class MainActivity|onCreate|setContentView' {} \;
-      - name: Check Android startup configuration
+          find source -name MainActivity.java -exec cat {} \;
+          - name: Check Android startup configuration
         run: |
           echo "===== Android Manifest ====="
           find source -name AndroidManifest.xml -exec cat {} \;
