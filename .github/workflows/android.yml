@@ -30,7 +30,7 @@ jobs:
 
       - name: Extract new project
         run: |
-          ZIP="./工天工资记录APP_新版.zip"
+          ZIP="./工天工资记录APP新版.zip"
           if [ ! -f "$ZIP" ]; then
             echo "ERROR: New project ZIP not found"
             exit 1
